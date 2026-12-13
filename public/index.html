@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Kafe</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--g:#1f8a4c;--gd:#136236;--gl:#e4f3e8;--k:#101412;--k2:#1d2420;--w:#fff;--bg:#f2f7f3;--mut:#6b7a70;--red:#d64545;--r:16px;
+--naqsh:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%231f8a4c' stroke-width='1.3'%3E%3Crect x='12' y='12' width='32' height='32'/%3E%3Crect x='12' y='12' width='32' height='32' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='6'/%3E%3Cpath d='M0 0l8 8M56 0l-8 8M0 56l8-8M56 56l-8-8'/%3E%3C/g%3E%3C/svg%3E")}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--k);overscroll-behavior:none}
+#app{display:flex;flex-direction:column;height:100dvh;background:var(--bg) var(--naqsh);background-blend-mode:soft-light}
+header{background:var(--k);color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;border-bottom:3px solid var(--g)}
+header:before{content:"";position:absolute;inset:0;background:var(--naqsh);opacity:.28;pointer-events:none}
+header>*{position:relative}
+.logo{font-weight:800;font-size:18px;letter-spacing:.2px}
+.logo small{display:block;font-weight:500;font-size:11px;color:#9ad3ae}
+select.mode{background:var(--g);color:#fff;border:0;border-radius:20px;padding:7px 12px;font-weight:700;font-size:13px}
+main{flex:1;overflow-y:auto;padding:12px 12px 90px;-webkit-overflow-scrolling:touch}
+nav{display:flex;background:#fff;border-top:1px solid #dfe9e1;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;padding:8px 2px 7px;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600}
+nav button span{font-size:20px;filter:grayscale(1);opacity:.7}
+nav button.on{color:var(--g)}nav button.on span{filter:none;opacity:1}
+nav button.on:after{content:"";width:18px;height:3px;border-radius:3px;background:var(--g);margin-top:1px}
+#cartbar{position:fixed;left:12px;right:12px;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:5}
+.cartbtn{width:100%;border:0;background:var(--k);color:#fff;border-radius:18px;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;font-size:14px;box-shadow:0 8px 24px #0004;border-left:6px solid var(--g)}
+.cartbtn b{color:#7ee0a2}
+h2{margin:6px 0 10px;font-size:20px}h3{margin:16px 0 8px;font-size:15px}
+.sec{font-weight:800;font-size:16px;margin:12px 2px 8px}
+.search input,input,select,textarea{width:100%;border:1.5px solid #d5e3d9;background:#fff;border-radius:14px;padding:12px 14px;font-size:15px;margin-bottom:8px;outline:none;font-family:inherit}
+input:focus,select:focus{border-color:var(--g)}
+.hs{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.pc{min-width:250px;background:linear-gradient(135deg,var(--k) 0%,#1b3a29 100%);color:#fff;border-radius:var(--r);padding:12px;display:flex;gap:10px;position:relative;overflow:hidden}
+.pc:before{content:"";position:absolute;inset:0;background:var(--naqsh);opacity:.25}
+.pc>*{position:relative}
+.pc .pi{width:76px;height:76px;border-radius:14px;background:#fff2;display:flex;align-items:center;justify-content:center;font-size:38px;overflow:hidden;flex:none}
+.pc .pi img{width:100%;height:100%;object-fit:cover}
+.pc .pt{font-size:12px;color:#8fe0ac;font-weight:700}
+.pc .pn{font-weight:800;font-size:15px;margin:2px 0}
+.pc .pp{font-size:13px}.pc s{opacity:.55;margin-right:4px}
+.pc .pa{margin-top:6px;border:0;background:var(--g);color:#fff;border-radius:10px;padding:6px 12px;font-weight:700}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 8px;scrollbar-width:none}
+.chip{flex:none;border:1.5px solid #cfe0d4;background:#fff;border-radius:20px;padding:7px 14px;font-weight:600;font-size:13px;color:var(--k)}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#fff;border-radius:var(--r);padding:8px;display:flex;flex-direction:column;box-shadow:0 2px 10px #0a2a1408;border:1px solid #e3eee6}
+.img{height:104px;border-radius:12px;background:var(--gl) var(--naqsh);display:flex;align-items:center;justify-content:center;font-size:44px;position:relative;overflow:hidden}
+.img img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:6px;left:6px;background:var(--k);color:#7ee0a2;border-radius:8px;padding:2px 7px;font-size:12px}
+.nm{font-weight:700;font-size:14px;margin:7px 2px 0}
+.ds{font-size:11.5px;color:var(--mut);margin:2px 2px 6px;min-height:28px;line-height:1.25}
+.pr{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:4px}
+.pr s{display:block;font-size:11px;color:var(--mut)}.pr strong{font-size:13.5px}
+.add{width:34px;height:34px;border-radius:12px;border:0;background:var(--g);color:#fff;font-size:22px;line-height:1;flex:none}
+.qty{display:flex;align-items:center;gap:2px;background:var(--gl);border-radius:12px;flex:none}
+.qty button{width:30px;height:32px;border:0;background:none;font-size:20px;color:var(--gd);font-weight:700}
+.qty span{min-width:18px;text-align:center;font-weight:700;font-size:14px}
+.oc{background:#fff;border-radius:var(--r);padding:12px;margin-bottom:10px;border:1px solid #e3eee6;border-left:5px solid var(--g)}
+.oc.cancelled{border-left-color:#c8c8c8;opacity:.8}.oc.new{border-left-color:var(--k)}
+.oh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.ol{font-size:13.5px;margin:4px 0}.om{font-size:12px;color:var(--mut);margin-top:2px}
+.ot{font-weight:800;margin-top:6px}
+.pill{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:12px;background:var(--gl);color:var(--gd)}
+.pill.new{background:var(--k);color:#7ee0a2}.pill.cancelled{background:#eee;color:#777}.pill.accepted{background:#fff3cf;color:#8a6200}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--k);color:#fff;border-radius:14px;padding:10px;text-align:center;position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;inset:0;background:var(--naqsh);opacity:.2}
+.stat>*{position:relative}.stat b{display:block;font-size:17px;color:#7ee0a2}.stat span{font-size:11px;opacity:.85}
+.btn{width:100%;border:0;background:var(--g);color:#fff;font-weight:800;font-size:15px;border-radius:14px;padding:14px;margin-top:8px}
+.btn:disabled{background:#b9c9bf}
+.btn.red{background:var(--red)}.btn.dark{background:var(--k)}
+.btn2{width:100%;border:1.5px solid var(--g);background:#fff;color:var(--gd);font-weight:700;font-size:14px;border-radius:14px;padding:11px;margin-top:8px}
+.sm{border:0;border-radius:10px;padding:7px 12px;font-weight:700;font-size:12.5px;background:var(--gl);color:var(--gd);margin-right:6px}
+.sm.red{background:#fde5e5;color:var(--red)}
+.row{display:flex;gap:8px}
+#sheet{position:fixed;inset:0;background:var(--bg);z-index:30;display:none}
+#sheet.open{display:block}
+.sh{height:100%;display:flex;flex-direction:column;background:var(--bg) var(--naqsh)}
+.shh{background:var(--k);padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;border-bottom:3px solid var(--g)}
+.x{border:0;background:#fff2;color:#fff;border-radius:50%;width:34px;height:34px;font-size:16px}
+.shb{flex:1;overflow-y:auto;padding:12px 12px 40px}
+.map{height:300px;border-radius:var(--r);overflow:hidden;background:var(--gl) var(--naqsh);margin-bottom:8px;border:2px solid var(--g)}
+.nomap{padding:40px 16px;text-align:center;color:var(--gd);font-weight:600}
+.hint{font-size:12.5px;color:var(--mut);margin:2px 2px 8px}
+.eta{background:var(--k);color:#fff;border-radius:var(--r);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border-left:6px solid var(--g)}
+.eta b{font-size:24px;color:#7ee0a2;font-variant-numeric:tabular-nums}
+.line{display:flex;justify-content:space-between;font-size:14px;margin:5px 2px}
+.line.t{font-weight:800;font-size:16px;border-top:1.5px dashed #bcd0c2;padding-top:8px;margin-top:8px}
+.coi{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;padding:8px 10px;margin-bottom:6px;font-size:14px;gap:8px}
+.empty{text-align:center;color:var(--mut);padding:40px 10px;font-size:14px}
+.err{padding:60px 20px;text-align:center;font-weight:700}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--k);color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:99;display:none;max-width:90%;text-align:center;border:1.5px solid var(--g)}
+.about{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid #e3eee6}
+.about .top{background:var(--k) var(--naqsh);color:#fff;padding:26px 16px;text-align:center;font-size:22px;font-weight:800}
+.about .top small{display:block;color:#8fe0ac;font-weight:500;font-size:13px;margin-top:4px}
+.about .bd{padding:14px}.about p{margin:0 0 10px;line-height:1.5}
+.info{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #e9f1ec;font-size:14px}.info span{font-size:20px}
+.ur{background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.ur small{color:var(--mut);display:block}.ur select{width:auto;margin:0;padding:6px 8px;font-size:13px}
+.prev{width:100%;height:120px;object-fit:cover;border-radius:12px;margin-bottom:8px}
+/* OSM xaritasiga yumshoq yashil-oq ohang */
+.leaflet-tile-pane{filter:grayscale(.45) saturate(1.15) hue-rotate(-8deg) brightness(1.04) contrast(.95)}
+.leaflet-container{font-family:inherit}
+label{font-size:12.5px;color:var(--mut);font-weight:600;margin:0 2px}
+</style>
+</head>
+<body>
+<div id="app"><div class="empty">Yuklanmoqda…</div></div>
+<div id="sheet"></div>
+<div id="toast"></div>
+<script>
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#101412'); tg.setBackgroundColor('#f2f7f3'); } catch (e) {} }
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = n => Math.round(n).toLocaleString('ru-RU').replace(/\s/g, ' ') + " so'm";
+const p2 = n => String(n).padStart(2, '0');
+const fd = t => { const d = new Date(t); return `${p2(d.getDate())}.${p2(d.getMonth() + 1)} ${p2(d.getHours())}:${p2(d.getMinutes())}`; };
+const ST = { new: 'Yangi', accepted: "Yo'lda", delivered: 'Yetkazildi', cancelled: 'Bekor qilindi' };
+const pill = s => `<span class="pill ${s}">${ST[s]}</span>`;
+const emoji = c => { c = (c || '').toLowerCase(); return c.includes('salqin') ? '🥤' : c.includes('issiq') ? '☕' : c.includes('fast') ? '🍔' : c.includes('yengil') ? '🥗' : c.includes('shirin') ? '🍰' : '🍽'; };
+const toast = m => { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 2600); };
+const ask = (m, cb) => { if (tg && tg.showConfirm) tg.showConfirm(m, ok => ok && cb()); else if (confirm(m)) cb(); };
+
+async function api(p, m = 'GET', b) {
+  const r = await fetch('/api' + p, { method: m, headers: { 'Content-Type': 'application/json', 'X-Init-Data': (tg && tg.initData) || '' }, body: b ? JSON.stringify(b) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'Xatolik');
+  return j;
+}
+
+const S = { me: null, cfg: {}, menu: { products: [], promos: [] }, cart: JSON.parse(localStorage.getItem('cart') || '{}'), mode: 'customer', tab: 'home', q: '', cat: 'Barchasi' };
+const TABS = {
+  customer: [['home', '🍽', 'Asosiy'], ['orders', '🧾', 'Buyurtmalar'], ['about', 'ℹ️', 'Biz haqimizda'], ['promos', '🔥', 'Aksiyalar']],
+  courier: [['new', '📥', 'Yangi'], ['mine', '🛵', 'Faol'], ['hist', '📊', 'Tarix']],
+  admin: [['aorders', '🧾', 'Buyurtma'], ['aprod', '🍔', 'Menyu'], ['apromo', '🔥', 'Aksiya'], ['ausers', '👥', 'Xodim'], ['aset', '⚙️', 'Kafe']]
+};
+const VIEWS = { home, orders, about, promos, new: cNew, mine: cMine, hist: cHist, aorders: aOrders, aprod: aProd, apromo: aPromo, ausers: aUsers, aset: aSet };
+const MODE_NAMES = { admin: '👑 Admin', courier: '🛵 Kuryer', customer: '🍽 Mijoz' };
+
+async function boot() {
+  try { const d = await api('/me'); S.me = d.user; S.cfg = d.cfg; S.mode = d.user.role; }
+  catch (e) { $('#app').innerHTML = `<div class="err">⚠️ ${esc(e.message)}</div>`; return; }
+  await loadMenu();
+  setMode(S.mode);
+  setInterval(poll, 8000);
+}
+async function loadMenu() { S.menu = await api('/menu'); }
+function modesFor() { return S.me.role === 'admin' ? ['admin', 'courier', 'customer'] : S.me.role === 'courier' ? ['courier', 'customer'] : ['customer']; }
+function setMode(m) { S.mode = m; S.tab = TABS[m][0][0]; shell(); go(); if (m !== 'courier') ensureGeo(false); }
+function setTab(t) { S.tab = t; shell(); go(); }
+function shell() {
+  const modes = modesFor();
+  $('#app').innerHTML = `<header><div class="logo">☕ ${esc(S.cfg.name)}<small>${esc(S.me.name)}</small></div>
+  ${modes.length > 1 ? `<select class="mode" onchange="setMode(this.value)">${modes.map(m => `<option value="${m}" ${m === S.mode ? 'selected' : ''}>${MODE_NAMES[m]}</option>`).join('')}</select>` : ''}</header>
+  <main id="main"></main><div id="cartbar"></div>
+  <nav>${TABS[S.mode].map(([k, ic, n]) => `<button class="${k === S.tab ? 'on' : ''}" onclick="setTab('${k}')"><span>${ic}</span>${n}</button>`).join('')}</nav>`;
+}
+function go(silent) { (VIEWS[S.tab])(silent); cartBar(); }
+function poll() { if ($('#sheet').classList.contains('open')) return; if (['orders', 'new', 'mine', 'aorders'].includes(S.tab)) go(true); }
+const main = h => { const m = $('#main'); if (m) m.innerHTML = h; };
+const loading = silent => { if (!silent) main('<div class="empty">Yuklanmoqda…</div>'); };
+
+/* ---------------- MIJOZ ---------------- */
+const cartItems = () => Object.entries(S.cart).map(([id, q]) => ({ p: S.menu.products.find(x => x.id == id), q })).filter(x => x.p && x.q > 0);
+const cartSub = () => cartItems().reduce((s, x) => s + x.p.final * x.q, 0);
+function addCart(id, d) {
+  const q = Math.max(0, Math.min(50, (S.cart[id] || 0) + d));
+  if (q) S.cart[id] = q; else delete S.cart[id];
+  localStorage.setItem('cart', JSON.stringify(S.cart));
+  cartBar();
+  if (S.tab === 'home') renderList(); else if (S.tab === 'promos') promos();
+  if ($('#co')) renderCo();
+}
+function cartBar() {
+  const el = $('#cartbar'); if (!el) return;
+  const it = cartItems();
+  el.innerHTML = S.mode === 'customer' && it.length && !$('#sheet').classList.contains('open')
+    ? `<button class="cartbtn" onclick="openCheckout()"><span>🛒 ${it.reduce((s, x) => s + x.q, 0)} ta</span><b>${money(cartSub())}</b><span>Buyurtma berish ›</span></button>` : '';
+}
+const qtyCtl = id => { const q = S.cart[id] || 0; return q ? `<div class="qty"><button onclick="addCart(${id},-1)">−</button><span>${q}</span><button onclick="addCart(${id},1)">+</button></div>` : `<button class="add" onclick="addCart(${id},1)">+</button>`; };
+function prodCard(p) {
+  return `<div class="card"><div class="img">${p.image ? `<img src="${esc(p.image)}" loading="lazy">` : emoji(p.category)}${p.discount ? `<b class="badge">-${p.discount}%</b>` : ''}</div>
+  <div class="nm">${esc(p.name)}</div><div class="ds">${esc(p.description || '')}</div>
+  <div class="pr"><div>${p.discount ? `<s>${money(p.price)}</s>` : ''}<strong>${money(p.final)}</strong></div>${qtyCtl(p.id)}</div></div>`;
+}
+function promoCard(r) {
+  const p = r.product;
+  return `<div class="pc"><div class="pi">${p.image ? `<img src="${esc(p.image)}">` : emoji(p.category)}</div><div><div class="pt">🔥 -${r.percent}% · ${esc(r.title)}</div><div class="pn">${esc(p.name)}</div><div class="pp"><s>${money(p.price)}</s><b>${money(p.final)}</b></div><button class="pa" onclick="addCart(${p.id},1)">Savatga ${S.cart[p.id] ? '(' + S.cart[p.id] + ')' : '+'}</button></div></div>`;
+}
+function home() {
+  main(`<div class="search"><input id="q" placeholder="🔍 Taom yoki ichimlik qidiring" value="${esc(S.q)}" oninput="S.q=this.value;renderList()"></div><div id="promostrip"></div><div class="chips" id="chips"></div><div id="list" class="grid"></div>`);
+  renderList();
+}
+function renderList() {
+  const q = S.q.trim().toLowerCase();
+  const cats = ['Barchasi', ...new Set(S.menu.products.map(p => p.category))];
+  if (!cats.includes(S.cat)) S.cat = 'Barchasi';
+  $('#promostrip').innerHTML = !q && S.menu.promos.length ? `<div class="sec">🔥 Aksiyalar</div><div class="hs">${S.menu.promos.map(promoCard).join('')}</div>` : '';
+  $('#chips').innerHTML = cats.map(c => `<button class="chip ${c === S.cat ? 'on' : ''}" onclick="S.cat=this.textContent;renderList()">${esc(c)}</button>`).join('');
+  const ps = S.menu.products.filter(p => (S.cat === 'Barchasi' || p.category === S.cat) && (!q || (p.name + ' ' + p.category + ' ' + (p.description || '')).toLowerCase().includes(q)));
+  $('#list').innerHTML = ps.length ? ps.map(prodCard).join('') : '<div class="empty" style="grid-column:1/3">Hech narsa topilmadi 🔍</div>';
+}
+function promos() {
+  const r = S.menu.promos;
+  main(r.length ? `<h2>🔥 Aksiyalar</h2><div class="grid" style="grid-template-columns:1fr">${r.map(x => `<div class="hs" style="display:block">${promoCard(x).replace('min-width:250px', '')}</div>`).join('')}</div>` : '<div class="empty">Hozircha aksiya yo\'q. Tez orada yangilari qo\'shiladi 🌿</div>');
+}
+async function orders(silent) {
+  loading(silent);
+  try {
+    const l = await api('/orders/mine');
+    main(`<h2>🧾 Buyurtmalarim</h2>` + (l.length ? l.map(o => orderCard(o)).join('') : '<div class="empty">Hali buyurtma bermagansiz.<br>Menyudan tanlang va birinchi buyurtmangizni bering 🍽</div>'));
+  } catch (e) { toast(e.message); }
+}
+function orderCard(o, extra = '') {
+  return `<div class="oc ${o.status}" onclick="openTrack(${o.id})"><div class="oh"><b>#${o.id}</b>${pill(o.status)}</div>${extra}
+  <div class="ol">${o.items.map(i => `${esc(i.name)} ×${i.qty}`).join(', ')}</div>
+  <div class="om">🕒 Berilgan: ${fd(o.createdAt)}</div>
+  ${o.acceptedAt ? `<div class="om">🛵 Kuryer oldi: ${fd(o.acceptedAt)}</div>` : ''}
+  ${o.deliveredAt ? `<div class="om">✅ Yetkazilgan: ${fd(o.deliveredAt)}</div>` : ''}
+  ${o.cancelledAt ? `<div class="om">❌ Bekor qilingan: ${fd(o.cancelledAt)}</div>` : ''}
+  <div class="ot">${money(o.total)}</div></div>`;
+}
+function about() {
+  const c = S.cfg;
+  main(`<div class="about"><div class="top">☕ ${esc(c.name)}<small>Mazali taomlar · Tez yetkazish</small></div><div class="bd">
+  <p>${esc(c.about)}</p><div id="amap" class="map" style="height:200px"></div>
+  ${c.address ? `<div class="info"><span>📍</span><div>${esc(c.address)}</div></div>` : ''}
+  <div class="info"><span>🕒</span><div>Ish vaqti: ${esc(c.hours)}</div></div>
+  ${c.phone ? `<div class="info"><span>📞</span><a href="tel:${esc(c.phone)}" style="color:var(--gd);font-weight:700">${esc(c.phone)}</a></div>` : ''}
+  <div class="info"><span>🛵</span><div>Yetkazib berish: ${money(c.deliveryFee)}</div></div>
+  <button class="btn2" onclick="navTo(${c.lat},${c.lng})">🧭 Yo'nalish olish</button></div></div>`);
+  loadMaps().then(() => { const el = $('#amap'); if (!el) return; const m = newMap(el, c, 16); L.marker([c.lat, c.lng], { icon: cafeIcon() }).addTo(m); }).catch(() => { const el = $('#amap'); if (el) el.innerHTML = '<div class="nomap">🗺 Xarita yuklanmadi</div>'; });
+}
+const navTo = (lat, lng) => { const u = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`; tg && tg.openLink ? tg.openLink(u) : window.open(u, '_blank'); };
+
+/* ---------------- XARITA (OpenStreetMap + Leaflet, bepul) ---------------- */
+let mapsP = null;
+function loadMaps() {
+  if (mapsP) return mapsP;
+  mapsP = new Promise((res, rej) => {
+    if (window.L) return res();
+    const css = document.createElement('link'); css.rel = 'stylesheet';
+    css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(css);
+    const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+    sc.onload = () => res(); sc.onerror = () => { mapsP = null; rej(new Error('load')); };
+    document.head.appendChild(sc);
+  });
+  return mapsP;
+}
+const carSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#fff" stroke="#1f8a4c" stroke-width="3"/><path d="M13 27v-4l3-6h16l3 6v4z" fill="#1f8a4c"/><path d="M17.5 18.5h13l2 4.5h-17z" fill="#fff"/><rect x="11" y="26" width="26" height="6" rx="2" fill="#101412"/><circle cx="17" cy="33" r="3" fill="#101412"/><circle cx="31" cy="33" r="3" fill="#101412"/></svg>`;
+const cafeSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="48" viewBox="0 0 44 52"><path d="M22 51C22 51 3 33 3 20a19 19 0 0138 0c0 13-19 31-19 31z" fill="#101412" stroke="#1f8a4c" stroke-width="3"/><text x="22" y="28" font-size="18" text-anchor="middle">☕</text></svg>`;
+const pinSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="48" viewBox="0 0 44 52"><path d="M22 51C22 51 3 33 3 20a19 19 0 0138 0c0 13-19 31-19 31z" fill="#1f8a4c" stroke="#fff" stroke-width="3"/><circle cx="22" cy="20" r="7" fill="#fff"/></svg>`;
+const carIcon = () => L.divIcon({ className: '', html: carSvg, iconSize: [46, 46], iconAnchor: [23, 23] });
+const cafeIcon = () => L.divIcon({ className: '', html: cafeSvg, iconSize: [40, 48], iconAnchor: [20, 48] });
+const pinIcon = () => L.divIcon({ className: '', html: pinSvg, iconSize: [40, 48], iconAnchor: [20, 48] });
+const cafeLL = () => ({ lat: S.cfg.lat, lng: S.cfg.lng });
+function newMap(el, c, z = 14) {
+  const m = L.map(el, { zoomControl: true, attributionControl: true }).setView([c.lat, c.lng], z);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(m);
+  m.attributionControl.setPrefix(false);
+  setTimeout(() => m.invalidateSize(), 250);
+  return m;
+}
+const fit = (m, path) => m.fitBounds(L.latLngBounds(path), { padding: [40, 40] });
+const rad = x => x * Math.PI / 180;
+function dist(a, b) {
+  const R = 6371000, dl = rad(b[0] - a[0]), dn = rad(b[1] - a[1]);
+  const h = Math.sin(dl / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dn / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+async function getRoute(a, b) {
+  const fb = () => { const m = dist([a.lat, a.lng], [b.lat, b.lng]); return { path: [[a.lat, a.lng], [b.lat, b.lng]], sec: Math.max(300, Math.round(m * 1.3 / 1000 / 25 * 3600)), m }; };
+  try {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 7000);
+    const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${a.lng},${a.lat};${b.lng},${b.lat}?overview=full&geometries=geojson`, { signal: c.signal });
+    clearTimeout(t);
+    const j = await r.json(), rt = j.routes && j.routes[0];
+    if (!rt) return fb();
+    return { path: rt.geometry.coordinates.map(p => [p[1], p[0]]), sec: Math.max(120, Math.round(rt.duration * 1.2)), m: rt.distance };
+  } catch (e) { return fb(); }
+}
+async function revGeo(lat, lng) {
+  try { const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=uz`); const j = await r.json(); return j.display_name || null; }
+  catch (e) { return null; }
+}
+function pointAt(path, f) {
+  f = Math.max(0, Math.min(1, f || 0));
+  if (path.length < 2) return path[0];
+  const seg = []; let tot = 0;
+  for (let i = 1; i < path.length; i++) { const d = dist(path[i - 1], path[i]); seg.push(d); tot += d; }
+  let t = f * tot;
+  for (let i = 0; i < seg.length; i++) {
+    if (t <= seg[i] || i === seg.length - 1) { const k = seg[i] ? Math.min(1, t / seg[i]) : 0, a = path[i], b = path[i + 1]; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; }
+    t -= seg[i];
+  }
+  return path[path.length - 1];
+}
+let animId = 0;
+function animateCar(car, path, ms) {
+  const id = ++animId, t0 = Date.now();
+  (function step() { if (id !== animId) return; const f = (Date.now() - t0) / ms; car.setLatLng(pointAt(path, Math.min(1, f))); if (f < 1) requestAnimationFrame(step); })();
+}
+function openCafe() {
+  const c = S.cfg;
+  sheet(`<h2>☕ ${esc(c.name)}</h2><div id="map" class="map"></div>
+  <div class="about"><div class="bd">
+  <div class="info" style="border:0"><span>📍</span><div>${esc(c.address || 'Manzil kiritilmagan')}</div></div>
+  <div class="info"><span>🕒</span><div>${esc(c.hours)}</div></div>
+  ${c.phone ? `<div class="info"><span>📞</span><a href="tel:${esc(c.phone)}" style="color:var(--gd);font-weight:700">${esc(c.phone)}</a></div>` : ''}
+  <button class="btn" onclick="navTo(${c.lat},${c.lng})">🧭 Yo'nalish olish</button></div></div>`);
+  loadMaps().then(() => { const m = newMap($('#map'), c, 16); L.marker([c.lat, c.lng], { icon: cafeIcon() }).addTo(m); })
+    .catch(() => { $('#map').innerHTML = '<div class="nomap">🗺 Xarita yuklanmadi</div>'; });
+}
+const cafeBtn = () => `<button class="btn2" style="margin:0 0 10px" onclick="openCafe()">☕ Kafe qayerda? Xaritada ko'rish</button>`;
+
+/* ---------------- BUYURTMA BERISH ---------------- */
+let P = {}, PM = {};
+function sheet(html) {
+  $('#sheet').innerHTML = `<div class="sh"><div class="shh"><button class="x" onclick="closeSheet()">✕</button></div><div class="shb">${html}</div></div>`;
+  $('#sheet').classList.add('open'); cartBar();
+  if (tg && tg.BackButton) { tg.BackButton.show(); tg.BackButton.offClick(closeSheet); tg.BackButton.onClick(closeSheet); }
+}
+function closeSheet() {
+  clearInterval(S.trk); clearInterval(T && T.tick); T = null; animId++; PM = {};
+  $('#sheet').classList.remove('open'); $('#sheet').innerHTML = '';
+  if (tg && tg.BackButton) tg.BackButton.hide();
+  cartBar(); go(true);
+}
+function openCheckout() {
+  if (!cartItems().length) return;
+  P = { lat: null, lng: null, eta: null };
+  sheet(`<h2>📍 Yetkazib berish manzili</h2><div id="map" class="map"></div>
+  <button class="btn2" style="margin-top:0" onclick="myLoc()">📌 Mening joylashuvim</button>
+  <div class="hint" id="hint">Xaritadan B nuqtani belgilang: bosing yoki belgini suring</div>
+  <input id="addr" placeholder="Manzil (ko'cha, uy, mo'ljal)">
+  <input id="phone" type="tel" placeholder="Telefon: +998 ..." value="${esc(localStorage.getItem('phone') || '')}">
+  <input id="note" placeholder="Izoh (ixtiyoriy)">
+  <h3>Buyurtmangiz</h3><div id="co"></div>
+  <button id="confirm" class="btn" disabled onclick="placeOrder()">Buyurtmani tasdiqlash</button>`);
+  renderCo();
+  loadMaps().then(initPick).catch(() => { $('#map').innerHTML = '<div class="nomap">🗺 Xarita yuklanmadi.<br>«Mening joylashuvim» tugmasi orqali manzilni yuboring.</div>'; });
+}
+function renderCo() {
+  const it = cartItems();
+  if (!it.length) { closeSheet(); return; }
+  const fee = S.cfg.deliveryFee, sub = cartSub();
+  $('#co').innerHTML = it.map(x => `<div class="coi"><div style="flex:1">${esc(x.p.name)}<br><small style="color:var(--mut)">${money(x.p.final)}</small></div><div class="qty"><button onclick="addCart(${x.p.id},-1)">−</button><span>${x.q}</span><button onclick="addCart(${x.p.id},1)">+</button></div></div>`).join('') +
+    `<div class="line"><span>Taomlar</span><span>${money(sub)}</span></div><div class="line"><span>Yetkazib berish</span><span>${money(fee)}</span></div><div class="line t"><span>Jami</span><span>${money(sub + fee)}</span></div>`;
+  const b = $('#confirm'); if (b) b.disabled = P.lat == null;
+}
+function initPick() {
+  const A = cafeLL();
+  PM.map = newMap($('#map'), A);
+  PM.a = L.marker([A.lat, A.lng], { icon: cafeIcon() }).addTo(PM.map).bindTooltip(S.cfg.name);
+  PM.map.on('click', e => setB(e.latlng.lat, e.latlng.lng));
+}
+async function setB(lat, lng) {
+  P.lat = lat; P.lng = lng;
+  const b = $('#confirm'); if (b) b.disabled = false;
+  if (!PM.map) { $('#hint').textContent = '📍 Joylashuv aniqlandi'; return; }
+  if (!PM.b) { PM.b = L.marker([lat, lng], { icon: pinIcon(), draggable: true }).addTo(PM.map); PM.b.on('dragend', () => { const p = PM.b.getLatLng(); setB(p.lat, p.lng); }); }
+  else PM.b.setLatLng([lat, lng]);
+  revGeo(lat, lng).then(a => { const el = $('#addr'); if (el && !el.dataset.manual) el.value = a || `${lat.toFixed(5)}, ${lng.toFixed(5)}`; });
+  const r = await getRoute(cafeLL(), { lat, lng });
+  if (!PM.map) return;
+  P.eta = r.sec;
+  if (PM.line) PM.line.remove();
+  PM.line = L.polyline(r.path, { color: '#1f8a4c', weight: 5, opacity: .9 }).addTo(PM.map);
+  if (!PM.car) PM.car = L.marker(r.path[0], { icon: carIcon(), zIndexOffset: 900 }).addTo(PM.map);
+  fit(PM.map, r.path);
+  animateCar(PM.car, r.path, 4500);
+  $('#hint').innerHTML = `🛵 Kuryer yo'lda taxminan <b>${Math.ceil(r.sec / 60)} daqiqa</b> (${(r.m / 1000).toFixed(1)} km)`;
+}
+document.addEventListener('input', e => { if (['addr', 'sa'].includes(e.target.id)) e.target.dataset.manual = '1'; });
+function myLoc() {
+  if (!navigator.geolocation) return toast('Joylashuv qo\'llab-quvvatlanmaydi');
+  navigator.geolocation.getCurrentPosition(p => { const { latitude: la, longitude: ln } = p.coords; if (PM.map) PM.map.setView([la, ln], 16); setB(la, ln); }, () => toast('Joylashuvga ruxsat bering yoki xaritadan belgilang'), { enableHighAccuracy: true, timeout: 10000 });
+}
+async function placeOrder() {
+  const b = $('#confirm'); b.disabled = true;
+  const phone = $('#phone').value.trim();
+  if (phone.length < 7) { toast('Telefon raqamini kiriting'); b.disabled = false; return; }
+  localStorage.setItem('phone', phone);
+  try {
+    const o = await api('/orders', 'POST', { items: cartItems().map(x => ({ id: x.p.id, qty: x.q })), lat: P.lat, lng: P.lng, address: $('#addr').value, phone, note: $('#note').value, etaSec: P.eta });
+    S.cart = {}; localStorage.setItem('cart', '{}');
+    closeSheet(); toast('✅ Buyurtma qabul qilindi'); S.tab = 'orders'; shell(); go(); openTrack(o.id);
+  } catch (e) { toast(e.message); b.disabled = false; }
+}
+
+/* ---------------- KUZATUV (mijoz / kuryer / admin) ---------------- */
+let T = null;
+async function openTrack(id) {
+  let o; try { o = await api('/orders/' + id); } catch (e) { return toast(e.message); }
+  sheet(`<h2>Buyurtma #${o.id}</h2><div id="map" class="map"></div><div id="trk"></div>`);
+  T = { id, o, skew: o.now - Date.now() };
+  renderTrk();
+  T.tick = setInterval(tickCar, 1000);
+  S.trk = setInterval(refreshTrk, 4000);
+  loadMaps().then(trackMap).catch(() => { const m = $('#map'); if (m) m.innerHTML = '<div class="nomap">🗺 Xarita yuklanmadi</div>'; });
+}
+async function trackMap() {
+  if (!T) return;
+  const o = T.o, A = cafeLL(), B = { lat: o.lat, lng: o.lng };
+  T.map = newMap($('#map'), A);
+  L.marker([A.lat, A.lng], { icon: cafeIcon() }).addTo(T.map).bindTooltip(S.cfg.name);
+  L.marker([B.lat, B.lng], { icon: pinIcon() }).addTo(T.map);
+  const r = await getRoute(A, B);
+  if (!T) return;
+  T.path = r.path; T.sec = r.sec; T.km = r.m / 1000;
+  L.polyline(r.path, { color: '#1f8a4c', weight: 5, opacity: .9 }).addTo(T.map);
+  fit(T.map, r.path);
+  T.car = L.marker(r.path[0], { icon: carIcon(), zIndexOffset: 900 }).addTo(T.map);
+  tickCar();
+}
+function tickCar() {
+  if (!T) return;
+  const o = T.o, eta = o.etaSec || T.sec || 600, now = Date.now() + T.skew;
+  if (T.car && T.path) {
+    let pos;
+    if (o.status === 'delivered') pos = T.path[T.path.length - 1];
+    else if (o.status === 'accepted') {
+      const live = o.courier && o.courier.loc && now - o.courier.loc.t < 45000;
+      pos = live ? [o.courier.loc.lat, o.courier.loc.lng] : pointAt(T.path, (now - o.acceptedAt) / 1000 / eta);
+    } else pos = T.path[0];
+    T.car.setLatLng(pos);
+  }
+  const el = $('#etaval'); if (!el) return;
+  if (o.status === 'accepted') { const rem = Math.max(0, Math.round((o.acceptedAt + eta * 1000 - now) / 1000)); el.textContent = rem ? `${p2(Math.floor(rem / 60))}:${p2(rem % 60)}` : 'Yetib keldi'; }
+  else if (o.status === 'new') el.textContent = T.sec ? `~${Math.ceil(T.sec / 60)} daq` : '…';
+  else el.textContent = '—';
+}
+async function refreshTrk() {
+  if (!T) return;
+  try { const o = await api('/orders/' + T.id); const ch = o.status !== T.o.status; T.o = o; T.skew = o.now - Date.now(); if (ch) renderTrk(); } catch (e) {}
+}
+function renderTrk() {
+  const o = T.o, r = S.mode;
+  const label = { new: r === 'customer' ? '⏳ Kuryer qidirilmoqda…' : "📥 Yangi buyurtma · yo'l vaqti", accepted: `🛵 ${esc(o.courierName || 'Kuryer')} yo'lda`, delivered: '✅ Yetkazib berildi', cancelled: '❌ Bekor qilingan' }[o.status];
+  let btns = '';
+  if (r === 'customer' && ['new', 'accepted'].includes(o.status)) btns = `<button class="btn red" onclick="cancelOrder(${o.id})">Buyurtmani bekor qilish</button>`;
+  if (r === 'courier') {
+    if (o.status === 'new') btns = `<button class="btn" onclick="acceptOrder(${o.id})">✅ Buyurtmani qabul qilish</button>`;
+    else if (o.status === 'accepted' && o.courierId === S.me.id) btns = `<button class="btn" onclick="deliverOrder(${o.id})">📦 Yetkazib berdim</button><button class="btn2" onclick="navTo(${o.lat},${o.lng})">🧭 Navigatsiya (Google Maps)</button>`;
+  }
+  if (r === 'admin' && ['new', 'accepted'].includes(o.status)) btns = `<button class="btn red" onclick="cancelOrder(${o.id})">Buyurtmani bekor qilish</button>`;
+  $('#trk').innerHTML = `<div class="eta"><span>${label}</span><b id="etaval">—</b></div>
+  <div class="oc" style="border-left-color:var(--g)"><div class="oh"><b>Holat</b>${pill(o.status)}</div>
+  <div class="ol">${o.items.map(i => `${esc(i.name)} ×${i.qty}`).join('<br>')}</div>
+  <div class="om">📍 ${esc(o.address || 'Xarita nuqtasi')}</div>
+  ${r !== 'customer' ? `<div class="om">👤 ${esc(o.userName)} · <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a></div>` : `<div class="om">📞 ${esc(o.phone)}</div>`}
+  ${o.note ? `<div class="om">💬 ${esc(o.note)}</div>` : ''}
+  <div class="om">🕒 Berilgan: ${fd(o.createdAt)}</div>
+  ${o.acceptedAt ? `<div class="om">🛵 Kuryer oldi: ${fd(o.acceptedAt)}</div>` : ''}
+  ${o.deliveredAt ? `<div class="om">✅ Yetkazilgan: ${fd(o.deliveredAt)}</div>` : ''}
+  <div class="line"><span>Taomlar</span><span>${money(o.subtotal)}</span></div><div class="line"><span>Yetkazish</span><span>${money(o.delivery)}</span></div><div class="line t"><span>Jami</span><span>${money(o.total)}</span></div></div>${btns}`;
+  tickCar();
+}
+function cancelOrder(id) { ask('Buyurtmani bekor qilasizmi?', async () => { try { T.o = await api(`/orders/${id}/cancel`, 'POST'); renderTrk(); toast('Buyurtma bekor qilindi'); } catch (e) { toast(e.message); } }); }
+async function acceptOrder(id) {
+  try { T.o = await api(`/courier/orders/${id}/accept`, 'POST', { etaSec: T.sec }); T.skew = T.o.now - Date.now(); renderTrk(); ensureGeo(true); toast('✅ Buyurtma qabul qilindi'); } catch (e) { toast(e.message); }
+}
+async function deliverOrder(id) {
+  ask('Buyurtma yetkazildimi?', async () => { try { T.o = await api(`/courier/orders/${id}/delivered`, 'POST'); renderTrk(); toast('📦 Yetkazildi'); } catch (e) { toast(e.message); } });
+}
+
+/* ---------------- KURYER ---------------- */
+let geoW = null, lastPost = 0;
+function ensureGeo(on) {
+  if (on && geoW === null && navigator.geolocation) {
+    geoW = navigator.geolocation.watchPosition(p => {
+      const loc = { lat: p.coords.latitude, lng: p.coords.longitude };
+      if (Date.now() - lastPost > 6000) { lastPost = Date.now(); api('/courier/location', 'POST', loc).catch(() => {}); }
+    }, () => {}, { enableHighAccuracy: true, maximumAge: 3000 });
+  } else if (!on && geoW !== null) { navigator.geolocation.clearWatch(geoW); geoW = null; }
+}
+async function cNew(silent) {
+  loading(silent);
+  try { const l = await api('/courier/orders?type=new'); main(cafeBtn() + `<h2>📥 Yangi buyurtmalar</h2>` + (l.length ? l.map(o => orderCard(o, `<div class="om">📍 ${esc(o.address)}</div>`)).join('') : '<div class="empty">Hozircha yangi buyurtma yo\'q ☕<br>Yangisi kelsa, botdan xabar olasiz.</div>')); } catch (e) { toast(e.message); }
+}
+async function cMine(silent) {
+  loading(silent);
+  try {
+    const l = await api('/courier/orders?type=mine'); ensureGeo(l.length > 0);
+    main(cafeBtn() + `<h2>🛵 Faol buyurtmalarim</h2>` + (l.length ? l.map(o => orderCard(o, `<div class="om">📍 ${esc(o.address)}</div>`)).join('') : '<div class="empty">Faol buyurtma yo\'q.<br>«Yangi» bo\'limidan buyurtma qabul qiling.</div>'));
+  } catch (e) { toast(e.message); }
+}
+async function cHist(silent) {
+  loading(silent);
+  try {
+    const l = await api('/courier/orders?type=hist');
+    main(`<h2>📊 Mening tarixim</h2><div class="stats"><div class="stat"><b>${l.length}</b><span>Yetkazilgan</span></div><div class="stat"><b>${money(l.reduce((s, o) => s + o.delivery, 0)).replace(" so'm", '')}</b><span>Yetkazish haqi</span></div><div class="stat"><b>${money(l.reduce((s, o) => s + o.total, 0)).replace(" so'm", '')}</b><span>Jami summa</span></div></div>` + (l.length ? l.map(o => orderCard(o)).join('') : '<div class="empty">Hali yetkazilgan buyurtma yo\'q</div>'));
+  } catch (e) { toast(e.message); }
+}
+
+/* ---------------- ADMIN ---------------- */
+async function aOrders(silent) {
+  loading(silent);
+  try {
+    const l = await api('/admin/orders'); const dn = l.filter(o => o.status === 'delivered');
+    main(`<h2>🧾 Buyurtmalar tarixi</h2><div class="stats"><div class="stat"><b>${l.length}</b><span>Jami</span></div><div class="stat"><b>${dn.length}</b><span>Yetkazilgan</span></div><div class="stat"><b>${money(dn.reduce((s, o) => s + o.total, 0)).replace(" so'm", '')}</b><span>Daromad</span></div></div>` +
+      (l.length ? l.map(o => orderCard(o, `<div class="om">👤 <b>${esc(o.userName)}</b> · ${esc(o.phone)}${o.courierName ? ` · 🛵 ${esc(o.courierName)}` : ''}</div>`)).join('') : '<div class="empty">Buyurtmalar hali yo\'q</div>'));
+  } catch (e) { toast(e.message); }
+}
+async function aProd() {
+  await loadMenu();
+  const l = S.menu.products;
+  main(`<h2>🍔 Mahsulotlar</h2><button class="btn" style="margin:0 0 10px" onclick="prodForm()">➕ Mahsulot qo'shish</button>` +
+    (l.length ? l.map(p => `<div class="ur"><div style="display:flex;gap:10px;align-items:center;min-width:0"><div class="img" style="width:50px;height:50px;font-size:24px;flex:none">${p.image ? `<img src="${esc(p.image)}">` : emoji(p.category)}</div><div style="min-width:0"><b>${esc(p.name)}</b><small>${esc(p.category)} · ${money(p.price)}${p.discount ? ` · -${p.discount}%` : ''}</small></div></div><div style="flex:none"><button class="sm" onclick="prodForm(${p.id})">✏️</button><button class="sm red" onclick="delProd(${p.id})">🗑</button></div></div>`).join('') : '<div class="empty">Mahsulot yo\'q</div>'));
+}
+function prodForm(id) {
+  const p = id ? S.menu.products.find(x => x.id === id) : { name: '', category: '', price: '', discount: 0, description: '', image: '' };
+  const cats = [...new Set(['Salqin ichimlik', 'Issiq ichimlik', 'Fastfood', 'Yengil taom', 'Shirinlik', 'Salat', 'Milliy taom', ...S.menu.products.map(x => x.category)])];
+  const base = p.discount && id ? 0 : 0;
+  sheet(`<h2>${id ? '✏️ Tahrirlash' : '➕ Yangi mahsulot'}</h2>
+  <img id="pv" class="prev" src="${esc(p.image)}" style="${p.image ? '' : 'display:none'}">
+  <label>Rasm</label><input type="file" id="pf" accept="image/*" onchange="upImg(this)">
+  <input id="pim" type="hidden" value="${esc(p.image)}">
+  <label>Nomi</label><input id="pn" value="${esc(p.name)}" placeholder="Masalan: Lavash">
+  <label>Turi (tanlang yoki yangisini yozing)</label><input id="pc" list="cl" value="${esc(p.category)}" placeholder="Salqin ichimlik, Fastfood…"><datalist id="cl">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
+  <div class="row"><div style="flex:1"><label>Narxi (so'm)</label><input id="pp" type="number" inputmode="numeric" value="${esc(p.price)}"></div><div style="flex:1"><label>Chegirma %</label><input id="pd" type="number" inputmode="numeric" value="${esc(p.discount || 0)}"></div></div>
+  <label>Tavsif</label><input id="pds" value="${esc(p.description)}" placeholder="Qisqacha tavsif">
+  <button class="btn" onclick="saveProd(${id || 0})">Saqlash</button>`);
+}
+function upImg(inp) {
+  const f = inp.files[0]; if (!f) return;
+  const img = new Image(), fr = new FileReader();
+  fr.onload = () => { img.onload = async () => {
+    const k = Math.min(1, 700 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+    c.width = img.width * k; c.height = img.height * k; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    try { toast('Rasm yuklanmoqda…'); const r = await api('/admin/upload', 'POST', { data: c.toDataURL('image/jpeg', .82) }); $('#pim').value = r.url; const pv = $('#pv'); pv.src = r.url; pv.style.display = 'block'; toast('✅ Rasm yuklandi'); } catch (e) { toast(e.message); }
+  }; img.src = fr.result; };
+  fr.readAsDataURL(f);
+}
+async function saveProd(id) {
+  const b = { name: $('#pn').value, category: $('#pc').value, price: $('#pp').value, discount: $('#pd').value, description: $('#pds').value, image: $('#pim').value };
+  try { await api(id ? '/admin/products/' + id : '/admin/products', id ? 'PUT' : 'POST', b); await loadMenu(); closeSheet(); toast('✅ Saqlandi'); aProd(); } catch (e) { toast(e.message); }
+}
+function delProd(id) { ask("Mahsulot o'chirilsinmi?", async () => { try { await api('/admin/products/' + id, 'DELETE'); aProd(); } catch (e) { toast(e.message); } }); }
+
+async function aPromo() {
+  await loadMenu();
+  try {
+    const l = await api('/admin/promos');
+    main(`<h2>🔥 Aksiyalar</h2><button class="btn" style="margin:0 0 10px" onclick="promoForm()">➕ Aksiya qo'shish</button>` +
+      (l.length ? l.map(r => `<div class="ur"><div><b>${esc(r.title)}</b><small>${esc(r.productName)} · -${r.percent}% · ${r.active ? '🟢 Faol' : '⚪ O\'chiq'}</small></div><div style="flex:none"><button class="sm" onclick="togPromo(${r.id})">${r.active ? 'O\'chirish' : 'Yoqish'}</button><button class="sm red" onclick="delPromo(${r.id})">🗑</button></div></div>`).join('') : '<div class="empty">Aksiya yo\'q. Biror taomga chegirma bering — u menyu boshida chiqadi.</div>'));
+  } catch (e) { toast(e.message); }
+}
+function promoForm() {
+  sheet(`<h2>🔥 Yangi aksiya</h2><label>Mahsulot</label><select id="rp">${S.menu.products.map(p => `<option value="${p.id}">${esc(p.name)} (${money(p.price)})</option>`).join('')}</select>
+  <label>Aksiya nomi</label><input id="rt" placeholder="Masalan: Kun taomi">
+  <label>Chegirma %</label><input id="rc" type="number" inputmode="numeric" placeholder="20">
+  <button class="btn" onclick="savePromo()">Aksiyani yoqish</button>`);
+}
+async function savePromo() {
+  try { await api('/admin/promos', 'POST', { productId: $('#rp').value, title: $('#rt').value, percent: $('#rc').value }); closeSheet(); toast('✅ Aksiya qo\'shildi'); aPromo(); } catch (e) { toast(e.message); }
+}
+async function togPromo(id) { try { await api(`/admin/promos/${id}/toggle`, 'POST'); aPromo(); } catch (e) { toast(e.message); } }
+function delPromo(id) { ask("Aksiya o'chirilsinmi?", async () => { try { await api('/admin/promos/' + id, 'DELETE'); aPromo(); } catch (e) { toast(e.message); } }); }
+
+async function aUsers() {
+  try {
+    const l = await api('/admin/users');
+    const row = u => `<div class="ur"><div><b>${esc(u.name)}</b><small>ID: ${u.id}${u.username ? ' · @' + esc(u.username) : ''}</small></div>${u.fixed ? '<span class="pill">Asosiy admin</span>' : `<select onchange="setRole(${u.id},this.value)"><option value="customer" ${u.role === 'customer' ? 'selected' : ''}>Mijoz</option><option value="courier" ${u.role === 'courier' ? 'selected' : ''}>Kuryer</option><option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option></select>`}</div>`;
+    const staff = l.filter(u => u.role !== 'customer'), cust = l.filter(u => u.role === 'customer');
+    main(`<h2>👥 Xodim qo'shish</h2><input id="uid" type="number" inputmode="numeric" placeholder="Telegram ID raqami"><select id="urole"><option value="courier">🛵 Kuryer</option><option value="admin">👑 Admin</option></select><button class="btn" style="margin-top:0" onclick="addUser()">Unvon berish</button>
+    <h3>Xodimlar (${staff.length})</h3>${staff.map(row).join('') || '<div class="empty">Yo\'q</div>'}<h3>Mijozlar (${cust.length})</h3>${cust.map(row).join('') || '<div class="empty">Yo\'q</div>'}`);
+  } catch (e) { toast(e.message); }
+}
+async function addUser() { try { await api('/admin/users', 'POST', { id: $('#uid').value, role: $('#urole').value }); toast('✅ Unvon berildi'); aUsers(); } catch (e) { toast(e.message); } }
+async function setRole(id, role) { try { await api('/admin/users', 'POST', { id: String(id), role }); toast('✅ Yangilandi'); aUsers(); } catch (e) { toast(e.message); aUsers(); } }
+
+let SM = {};
+function aSet() {
+  const c = S.cfg; SM = {};
+  main(`<h2>⚙️ Kafe sozlamalari</h2>
+  <div class="hint">${c.locSet ? '📍 Kafe turgan joyni xaritada bosing yoki belgini suring. Mijoz va kuryer shu nuqtani ko\'radi.' : '⚠️ Kafe joylashuvi hali belgilanmagan! Xaritada kafe turgan joyni bosing.'}</div>
+  <div id="map" class="map"></div>
+  <button class="btn2" style="margin-top:0" onclick="setMyLoc()">📌 Hozirgi joylashuvim — kafe</button>
+  <label>Kafe nomi</label><input id="sn" value="${esc(c.name)}">
+  <label>Manzil (xarita bosilganda avtomatik to'ladi)</label><input id="sa" value="${esc(c.address)}">
+  <label>Telefon</label><input id="sp" type="tel" value="${esc(c.phone)}">
+  <label>Ish vaqti</label><input id="sh" value="${esc(c.hours)}">
+  <label>Yetkazib berish narxi (so'm)</label><input id="sf" type="number" inputmode="numeric" value="${esc(c.deliveryFee)}">
+  <label>Biz haqimizda</label><textarea id="sab" rows="3">${esc(c.about)}</textarea>
+  <button class="btn" onclick="saveSet()">Saqlash</button>`);
+  loadMaps().then(() => {
+    const el = $('#map'); if (!el) return;
+    SM.map = newMap(el, c, 16);
+    SM.mk = L.marker([c.lat, c.lng], { icon: cafeIcon(), draggable: true }).addTo(SM.map);
+    SM.mk.on('dragend', () => moveCafe(SM.mk.getLatLng()));
+    SM.map.on('click', e => { SM.mk.setLatLng(e.latlng); moveCafe(e.latlng); });
+  }).catch(() => { const el = $('#map'); if (el) el.innerHTML = '<div class="nomap">🗺 Xarita yuklanmadi</div>'; });
+}
+function moveCafe(ll) {
+  SM.pos = { lat: ll.lat, lng: ll.lng };
+  revGeo(ll.lat, ll.lng).then(a => { const el = $('#sa'); if (el && a && !el.dataset.manual) el.value = a; });
+}
+function setMyLoc() {
+  if (!navigator.geolocation) return toast('Joylashuv qo\'llab-quvvatlanmaydi');
+  navigator.geolocation.getCurrentPosition(p => { const ll = L.latLng(p.coords.latitude, p.coords.longitude); if (SM.mk) { SM.mk.setLatLng(ll); SM.map.setView(ll, 17); } moveCafe(ll); toast('📍 Joylashuv olindi. Saqlashni bosing'); }, () => toast('Joylashuvga ruxsat bering yoki xaritadan belgilang'), { enableHighAccuracy: true, timeout: 10000 });
+}
+async function saveSet() {
+  const pos = SM.pos || (SM.mk ? { lat: SM.mk.getLatLng().lat, lng: SM.mk.getLatLng().lng } : cafeLL());
+  try {
+    S.cfg = await api('/admin/settings', 'PUT', { ...pos, name: $('#sn').value, address: $('#sa').value, phone: $('#sp').value, hours: $('#sh').value, deliveryFee: $('#sf').value, about: $('#sab').value });
+    toast('✅ Kafe sozlamalari saqlandi'); shell(); aSet();
+  } catch (e) { toast(e.message); }
+}
+
+boot();
+</script>
+</body>
+</html>
